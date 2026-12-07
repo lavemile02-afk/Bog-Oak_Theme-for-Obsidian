@@ -55,7 +55,7 @@ The CSS keeps the Catppuccin color names inherited from AnuPpuccin (`--ctp-…`)
 | `base` | note background | `#E4D3B4` (old paper) | `#362F23` (walnut) |
 | `text` | text | `#33280F` | `#E9D8C4` (Bone) |
 
-Small colored text (code, external links, tags, H6) uses darker or lighter **inks** of the same hues (`--bo-ink-…`), so that it stays readable: body text meets the WCAG AA contrast ratio (4.5:1) in both modes. H2 and H4, which are large, meet the 3:1 ratio for large text.
+Small colored text (code, external links, tags, H6) uses darker or lighter **inks** of the same hues (`--bo-ink-…`), so that it stays readable. The colors are chosen to meet the WCAG AA contrast ratios in both modes: 4.5:1 for text, 3:1 for large text such as H2 and H4.
 
 ## Customization
 
