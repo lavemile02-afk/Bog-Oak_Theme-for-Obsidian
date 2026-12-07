@@ -9,6 +9,9 @@
    callouts…) are permanently enabled in the CSS, and every value
    (Kombu / old paper / walnut palette, fonts, sizes) is gathered
    in the CUSTOMIZATION block at the end of the file.
+   Reading the code: ":is(body, .anp-xxx)" is AnuPpuccin's
+   option xxx, always on. The class is never set; it names the
+   feature and keeps the selector's specificity.
    December 2026: the code of the options that were not selected
    (unreachable without Style Settings) was removed.
    The rest of the code is AnuPpuccin's; the original license
@@ -801,8 +804,10 @@ body:not(.anp-alternate-tab-toggle):not(:is(body, .anp-disable-newtab-align)) .w
   width: 100%;
 }
 
-:is(body, .anp-safari-tab-toggle):is(body, .anp-safari-tab-animated) .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header {
-  transition: max-width 400ms ease-in-out, width 400ms ease-in-out, flex-grow 400ms ease, background-color 150ms;
+@media (prefers-reduced-motion: no-preference) {
+  :is(body, .anp-safari-tab-toggle):is(body, .anp-safari-tab-animated) .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header {
+    transition: max-width 400ms ease-in-out, width 400ms ease-in-out, flex-grow 400ms ease, background-color 150ms;
+  }
 }
 :is(body, .anp-safari-tab-toggle):is(body, .anp-safari-tab-animated) .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header.is-active {
   flex-grow: 1.67;
@@ -1169,11 +1174,14 @@ Support me: https://buymeacoffee.com/AnubisNekhet
   --text-highlight-bg: rgba(var(--anp-highlight-color, var(--ctp-yellow)), 0.2);
 }
 
-.markdown-rendered .internal-link {
-  text-decoration-line: none;
+.markdown-rendered .internal-link,
+.markdown-rendered .internal-link:hover,
+.markdown-rendered .internal-link:active {
+  text-decoration: none;
 }
-.markdown-rendered .internal-link:hover, .markdown-rendered .internal-link:active, .markdown-rendered .internal-link.is-unresolved:hover, .markdown-rendered .internal-link.is-unresolved {
-  text-decoration-line: none;
+.markdown-rendered .internal-link.is-unresolved,
+.markdown-rendered .internal-link.is-unresolved:hover {
+  text-decoration-line: underline;
 }
 
 .cm-formatting-link-string {
@@ -1184,6 +1192,11 @@ Support me: https://buymeacoffee.com/AnubisNekhet
   --link-decoration: none;
   --link-decoration-hover: none;
   --link-decoration-active: none;
+}
+.cm-hmd-internal-link .is-unresolved {
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-active: underline;
 }
 
 :is(body, .anp-hide-external-link-icon) .external-link,
@@ -1295,7 +1308,7 @@ video {
 
 :is(body, .anp-header-color-toggle):is(body, .anp-h6-sky) .app-container,
 :is(body, .anp-header-color-toggle):is(body, .anp-h6-sky) .print {
-  --h6-color: rgb(var(--ctp-sky));
+  --h6-color: rgb(var(--bo-ink-sky, var(--ctp-sky)));
 }
 
 .cm-formatting-header-6 {
@@ -2279,7 +2292,7 @@ Icons were taken from Font Awesome: https://fontawesome.com/
 .theme-dark:is(body, .anp-speech-bubble) [data-task="7"],
 .theme-dark:is(body, .anp-speech-bubble) [data-task="8"],
 .theme-dark:is(body, .anp-speech-bubble) [data-task="9"] {
-  --text-normal: var(--background-primary);
+  --text-normal: rgb(28, 24, 17);
   transition: background-color 0.2s, background 0.2s, border-radius 0.2s;
 }
 .theme-dark:is(body, .anp-speech-bubble) [data-task="0"]::selection,
@@ -3164,7 +3177,11 @@ body:not(.is-mobile):not(.anp-hide-status-bar) .kanban-plugin__board > div {
 
 .kanban-plugin__lane-wrapper {
   margin-right: var(--anp-kanban-lane-spacing, 10px);
-  transition: width 200ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kanban-plugin__lane-wrapper {
+    transition: width 200ms;
+  }
 }
 
 .kanban-plugin__lane-grip {
@@ -3260,8 +3277,8 @@ body:not(.is-mobile):not(.anp-hide-status-bar) .kanban-plugin__board > div {
 body:is(.theme-light, .theme-dark) a.tag,
 body:is(.theme-light, .theme-dark) .cm-hashtag,
 body:is(.theme-light, .theme-dark) .metadata-property[data-property-key="tags"] .multi-select-pill {
-  --tag-color: rgb(var(--bo-tag, var(--ctp-accent)));
-  --tag-color-hover: rgb(var(--bo-tag, var(--ctp-accent)));
+  --tag-color: rgb(var(--bo-tag-ink, var(--bo-tag, var(--bo-ink-green))));
+  --tag-color-hover: rgb(var(--bo-tag-ink, var(--bo-tag, var(--bo-ink-green))));
   --tag-background: rgba(var(--bo-tag, var(--ctp-accent)), 0.14);
   --tag-background-hover: rgba(var(--bo-tag, var(--ctp-accent)), 0.26);
   --tag-border-color: rgba(var(--bo-tag, var(--ctp-accent)), 0.35);
@@ -3323,8 +3340,8 @@ body:is(.theme-light, .theme-dark) {
   --link-unresolved-filter: none;
   --link-unresolved-decoration-style: dotted;
   --link-unresolved-decoration-color: rgba(var(--ctp-red), 0.8);
-  --link-external-color: rgb(var(--ctp-sapphire));
-  --link-external-color-hover: rgb(var(--ctp-sapphire));
+  --link-external-color: rgb(var(--bo-ink-sapphire));
+  --link-external-color-hover: rgb(var(--bo-ink-sapphire));
   --link-external-decoration: underline;
 }
 body:is(.theme-light, .theme-dark) .is-unresolved {
@@ -3345,9 +3362,9 @@ body:is(.theme-light, .theme-dark) a.external-link::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 body:is(.theme-light, .theme-dark) a.external-link[href^="zotero:"] {
-  --link-external-color: rgb(var(--ctp-peach));
-  --link-external-color-hover: rgb(var(--ctp-peach));
-  color: rgb(var(--ctp-peach));
+  --link-external-color: rgb(var(--bo-ink-peach));
+  --link-external-color-hover: rgb(var(--bo-ink-peach));
+  color: rgb(var(--bo-ink-peach));
 }
 body:is(.theme-light, .theme-dark) a.external-link[href^="zotero:"]::after {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E");
@@ -3386,16 +3403,16 @@ body:is(.theme-light, .theme-dark) .metadata-property-key {
 /*---------------------- Syntax highlighting --------------------*/
 body:is(.theme-light, .theme-dark) {
   --code-normal: rgb(var(--ctp-text));
-  --code-comment: rgb(var(--ctp-overlay1));
-  --code-keyword: rgb(var(--ctp-red));
-  --code-function: rgb(var(--ctp-green));
-  --code-string: rgb(var(--ctp-yellow));
-  --code-value: rgb(var(--ctp-peach));
-  --code-property: rgb(var(--ctp-sapphire));
-  --code-tag: rgb(var(--ctp-maroon));
-  --code-operator: rgb(var(--ctp-sky));
+  --code-comment: rgb(var(--bo-ink-comment));
+  --code-keyword: rgb(var(--bo-ink-red));
+  --code-function: rgb(var(--bo-ink-green));
+  --code-string: rgb(var(--bo-ink-yellow));
+  --code-value: rgb(var(--bo-ink-peach));
+  --code-property: rgb(var(--bo-ink-sapphire));
+  --code-tag: rgb(var(--bo-ink-maroon));
+  --code-operator: rgb(var(--bo-ink-sky));
   --code-punctuation: rgb(var(--ctp-subtext0));
-  --code-important: rgb(var(--ctp-peach));
+  --code-important: rgb(var(--bo-ink-peach));
 }
 body:is(.theme-light, .theme-dark) .cm-comment,
 body:is(.theme-light, .theme-dark) .token.comment {
@@ -3429,6 +3446,18 @@ body:is(.theme-light, .theme-dark):not(.native-scrollbars) ::-webkit-scrollbar-t
 }
 body:is(.theme-light, .theme-dark):not(.native-scrollbars) ::-webkit-scrollbar-corner {
   background-color: transparent;
+}
+
+/*------------------------- Window frame ------------------------*/
+/* Vault name on the Kombu frame (Obsidian would use the note's ink) */
+body.theme-light:not(.is-mobile) .workspace-sidedock-vault-profile {
+  --vault-profile-color: rgb(var(--ctp-base));
+  --vault-profile-color-hover: rgb(var(--ctp-mantle));
+}
+/* The settings window has no colored frame behind its title */
+body.is-popout-modal.is-hidden-frameless {
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
 }
 
 /*===============================================================
@@ -3531,10 +3560,10 @@ body.theme-light {
   --ctp-custom-flamingo: 151, 96, 76;
   --ctp-custom-pink: 148, 88, 94;
   --ctp-custom-mauve: 110, 79, 99;
-  --ctp-custom-red: 155, 59, 42;
+  --ctp-custom-red: 153, 57, 40;
   --ctp-custom-maroon: 122, 51, 40;
-  --ctp-custom-peach: 181, 112, 58;
-  --ctp-custom-yellow: 154, 122, 30;
+  --ctp-custom-peach: 169, 101, 47;
+  --ctp-custom-yellow: 145, 113, 15;
   --ctp-custom-green: 79, 94, 46;
   --ctp-custom-teal: 53, 64, 34;
   --ctp-custom-sky: 91, 122, 110;
@@ -3543,8 +3572,8 @@ body.theme-light {
   --ctp-custom-lavender: 94, 91, 120;
   --ctp-custom-text: 51, 40, 15;
   --ctp-custom-subtext1: 76, 61, 28;
-  --ctp-custom-subtext0: 90, 74, 46;
-  --ctp-custom-overlay2: 110, 94, 68;
+  --ctp-custom-subtext0: 78, 62, 34;
+  --ctp-custom-overlay2: 77, 62, 37;
   --ctp-custom-overlay1: 133, 114, 84;
   --ctp-custom-overlay0: 156, 135, 99;
   --ctp-custom-surface2: 179, 157, 118;
@@ -3555,6 +3584,19 @@ body.theme-light {
   --ctp-custom-crust: 205, 183, 143;
   --anp-colorful-frame-color: 53, 64, 34;
   --anp-colorful-frame-color-hsl: 82, 31%, 19%;
+  /* inks: the same hues, for small text (code, links, tags, H6) */
+  --bo-ink-red: 130, 35, 19;
+  --bo-ink-maroon: 118, 48, 37;
+  --bo-ink-peach: 116, 52, 0;
+  --bo-ink-yellow: 95, 65, 0;
+  --bo-ink-green: 61, 76, 28;
+  --bo-ink-teal: 53, 64, 34;
+  --bo-ink-sky: 46, 76, 65;
+  --bo-ink-sapphire: 44, 76, 76;
+  --bo-ink-blue: 52, 73, 86;
+  --bo-ink-mauve: 91, 61, 81;
+  --bo-ink-comment: var(--ctp-overlay2);
+  --anp-sp-op-light: 0.42;
 }
 
 /* Dark mode: walnut brown, Bone text, Kombu frame */
@@ -3563,12 +3605,12 @@ body.theme-dark {
   --ctp-custom-flamingo: 217, 166, 142;
   --ctp-custom-pink: 201, 147, 152;
   --ctp-custom-mauve: 179, 154, 171;
-  --ctp-custom-red: 208, 115, 90;
-  --ctp-custom-maroon: 184, 100, 90;
+  --ctp-custom-red: 221, 127, 101;
+  --ctp-custom-maroon: 215, 128, 117;
   --ctp-custom-peach: 217, 151, 90;
   --ctp-custom-yellow: 217, 181, 92;
   --ctp-custom-green: 169, 183, 122;
-  --ctp-custom-teal: 137, 146, 100;
+  --ctp-custom-teal: 143, 152, 106;
   --ctp-custom-sky: 143, 176, 162;
   --ctp-custom-sapphire: 127, 163, 160;
   --ctp-custom-blue: 141, 162, 176;
@@ -3576,8 +3618,8 @@ body.theme-dark {
   --ctp-custom-text: 233, 216, 196;
   --ctp-custom-subtext1: 209, 186, 154;
   --ctp-custom-subtext0: 192, 174, 144;
-  --ctp-custom-overlay2: 171, 155, 126;
-  --ctp-custom-overlay1: 146, 132, 104;
+  --ctp-custom-overlay2: 182, 166, 136;
+  --ctp-custom-overlay1: 150, 136, 107;
   --ctp-custom-overlay0: 119, 107, 85;
   --ctp-custom-surface2: 96, 85, 67;
   --ctp-custom-surface1: 82, 72, 56;
@@ -3587,6 +3629,18 @@ body.theme-dark {
   --ctp-custom-crust: 38, 33, 23;
   --anp-colorful-frame-color: 53, 64, 34;
   --anp-colorful-frame-color-hsl: 82, 31%, 19%;
+  /* inks: the same hues, for small text (code, links, tags, H6) */
+  --bo-ink-red: 234, 138, 113;
+  --bo-ink-maroon: 228, 140, 129;
+  --bo-ink-peach: 217, 151, 90;
+  --bo-ink-yellow: 217, 181, 92;
+  --bo-ink-green: 169, 183, 122;
+  --bo-ink-teal: 159, 169, 122;
+  --bo-ink-sky: 143, 176, 162;
+  --bo-ink-sapphire: 134, 170, 167;
+  --bo-ink-blue: 146, 167, 181;
+  --bo-ink-mauve: 182, 156, 174;
+  --bo-ink-comment: var(--ctp-overlay1);
 }
 
 /*===============================================================
@@ -3623,6 +3677,7 @@ a.tag[href="#methodologie" i],
 a.tag[href^="#methodologie/" i],
 .cm-hashtag.cm-tag-methodologie {
   --bo-tag: var(--ctp-teal);
+  --bo-tag-ink: var(--bo-ink-teal);
 }
 /* reading and notes (terracotta) */
 a.tag[href="#litterature" i],
@@ -3644,6 +3699,7 @@ a.tag[href="#perso" i],
 a.tag[href^="#perso/" i],
 .cm-hashtag.cm-tag-perso {
   --bo-tag: var(--ctp-peach);
+  --bo-tag-ink: var(--bo-ink-peach);
 }
 /* water, climate, earth (lichen) */
 a.tag[href="#hydrologie" i],
@@ -3668,6 +3724,7 @@ a.tag[href="#geographie-physique" i],
 a.tag[href^="#geographie-physique/" i],
 .cm-hashtag.cm-tag-geographie-physique {
   --bo-tag: var(--ctp-sapphire);
+  --bo-tag-ink: var(--bo-ink-sapphire);
 }
 /* living things (moss) */
 a.tag[href="#bio-veg" i],
@@ -3692,6 +3749,7 @@ a.tag[href="#organisme" i],
 a.tag[href^="#organisme/" i],
 .cm-hashtag.cm-tag-organisme {
   --bo-tag: var(--ctp-green);
+  --bo-tag-ink: var(--bo-ink-green);
 }
 /* restoration and management (ochre) */
 a.tag[href="#restauration" i],
@@ -3713,6 +3771,7 @@ a.tag[href="#excursion" i],
 a.tag[href^="#excursion/" i],
 .cm-hashtag.cm-tag-excursion {
   --bo-tag: var(--ctp-yellow);
+  --bo-tag-ink: var(--bo-ink-yellow);
 }
 /* physical and formal sciences (plum) */
 a.tag[href="#chimie" i],
@@ -3737,6 +3796,7 @@ a.tag[href="#alimentation" i],
 a.tag[href^="#alimentation/" i],
 .cm-hashtag.cm-tag-alimentation {
   --bo-tag: var(--ctp-mauve);
+  --bo-tag-ink: var(--bo-ink-mauve);
 }
 /* tools and computing (slate) */
 a.tag[href="#informatique" i],
@@ -3772,6 +3832,7 @@ a.tag[href="#materiel" i],
 a.tag[href^="#materiel/" i],
 .cm-hashtag.cm-tag-materiel {
   --bo-tag: var(--ctp-blue);
+  --bo-tag-ink: var(--bo-ink-blue);
 }
 /* places and society (burgundy) */
 a.tag[href="#province" i],
@@ -3802,4 +3863,5 @@ a.tag[href="#histoire-philo" i],
 a.tag[href^="#histoire-philo/" i],
 .cm-hashtag.cm-tag-histoire-philo {
   --bo-tag: var(--ctp-maroon);
+  --bo-tag-ink: var(--bo-ink-maroon);
 }
